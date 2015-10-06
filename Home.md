@@ -14,3 +14,8 @@
  * [[2.10. Sony SmartWatch DevicePlugin Support Profile]]
  * [[2.11. Android Wear DevicePlugin Support Profile]]
  * [[2.12. HeartRate(BLE) DevicePlugin  Support Profile]]
+ * [[2.13. HVC DevicePlugin Support Profile]]
+ * [[2.14. Theta DevicePlugin Support Profile]]
+ * [[2.15. AllJoyn(Light) DevicePlugin Support Profile]]
+ * [[2.16. F-PLUG DevicePlugin Support Profile]]
+ * [[2.17. Kadecot DevicePlugin Support Profile]]
