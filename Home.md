@@ -1,31 +1,30 @@
+# はじめに
+Device Connect システムは、GotAPIの仕様に基づき、マルチOS、マルチプラットフォームのランタイム環境上において、各デバイスを操作するためのAPI (RESTful) を提供します。<br>
+これにより、各デバイスとの接続方法・連携方法の利便性を向上することを目的としています。
+
+ Device Connectシステムが提供する機能一覧は以下の通りです。
+
+* 連携可能な周辺機器一覧を表示する機能
+* 接続I/F（Bluetooth, BLE, Wi-Fi, NFC）の違いのわかりにくさの解消
+* 機器プロファイルによる統一的なAPI
+* ユーザによるアプリケーション認可機能
+* etc.
+
+<div style="text-align:center">
+    <a href="./images/specification/diagram.png" target="_blank">
+        <img src="https://github.com/TakayukiHoshi1984/DeviceConnect-Docs/wiki/images/specification/diagram.png" border="0" width="600" style="max-width: 100%" alt="構成図">
+    </a>
+</div>
+
+
 ## 目次
 
-* [[1. Term Definition]]
-* [[2.DevicePlugin's Support Profile]]
- * [[2.1. ChromeCast DevicePlugin Support Profile]]
- * [[2.2. DicePlus DevicePlugin Support Profile]]
- * [[2.3. Host DevicePlugin Support Profile]]
- * [[2.4. Hue DevicePlugin Support Profile]]
- * [[2.5. IRKit DevicePlugin Support Profile]]
- * [[2.6. Pebble DevicePlugin Support Profile]]
- * [[2.7. SonyCamera DevicePlugin Support Profile]]
- * [[2.8. Sphero DevicePlugin Support Profile]]
- * [[2.9. mHealth DevicePlugin Support Profile]]
- * [[2.10. Sony SmartWatch DevicePlugin Support Profile]]
- * [[2.11. Android Wear DevicePlugin Support Profile]]
- * [[2.12. HeartRate(BLE) DevicePlugin  Support Profile]]
- * [[2.13. HVC DevicePlugin Support Profile]]
- * [[2.14. Theta DevicePlugin Support Profile]]
- * [[2.15. AllJoyn(Light) DevicePlugin Support Profile]]
- * [[2.16. F-PLUG DevicePlugin Support Profile]]
- * [[2.17. Kadecot DevicePlugin Support Profile]]
- * [[2.18. Linking DevicePlugin Support Profile]]
- * [[2.19. HVC-C2W DevicePlugin Support Profile]]
- * [[2.20. HVC-P DevicePlugin Support Profile]]
- * [[2.21. UVC-DevicePlugin-Support-Profile]]
- * [[2.22. WebRTC DevicePlugin Support Profile]]
- * [[2.23. Fabo DevicePlugin Support Profile]]
- * [[2.24. Hitoe DevicePlugin  Support Profile]]
- * [[2.25. SlackMessageHook DevicePlugin Support Profile]]
- * [[2.26. AWSIoT DevicePlugin Support Profile]]
-* [[3. Device Plug-in OS Support Version]]
+* [[1. 用語定義|1. Term Definition]]
+* [[2. Device Connect 仕様|2. Specification]]
+    * [[デザインパターン|Specification-Design-Pattern]]
+    * [[API作成ガイドライン|Specification-Api-Guidelines]]
+    * [[GotAPI|Specification-GotAPI]]
+    * [[Device Connect Manager|Specification-Manager]]
+    * [[プラグイン|Specification-Plugin]]
+* [[3. プラグインのプロファイルサポート状況|3. DevicePlugin's Support Profile]]
+* [[4. プラグインOS対応一覧表|4. Device Plug-in OS Support Version]]
