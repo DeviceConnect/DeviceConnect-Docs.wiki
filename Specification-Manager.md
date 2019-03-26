@@ -31,58 +31,6 @@ Device Connect Managerで使用するポートを監視を行い、Device Connec
 
 iOSでは、バックグラウンドでアプリケーションが動作することができないため、他のアプリケーションがなりすましすることができません。よって、この機能はAndroidにのみの仕様になります。
 
-## 外部からの起動・停止
-Device Connect Managerは、URLスキームを使用して起動と停止を操作することができます。
-
-以下のURLスキームを呼び出すとDevice Connect Managerの起動・停止を行うことができます。
-
-### Android
-
-* Device Connect Manager 起動確認ダイアログを表示
-
-```html
-<a href=intent://start/activity#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">起動</a>
-```
-
-URLスキームを呼び出した時にManagerが起動している場合には、起動確認ダイアログは表示しません。
-
-* Device Connect Manager 停止確認ダイアログを表示
-
-```html
-<a href="intent://stop/activity#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">停止</a>
-```
-
-また、ユーザ確認なしでDevcie Connect Managerの起動・停止を行うこともできます。
-
-* Device Connect Manager 起動
-
-```html
-<a href=intent://start/server#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">起動</a>
-```
-
-* Device Connect Manager 停止
-
-```html
-<a href="intent://stop/server#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">停止</a>
-```
-
-なお、本機能は、Device Connect Managerの設定画面で、有効・無効を設定することができます。<br>
-無効にされている場合には、勝手にDevice Connect Managerの起動・停止を行うことができずに、ユーザに対して確認を行う画面が表示されます。
-
-#### iOS
-
-* Device Connect Manager 起動
-
-```html
-<a href="gotapi://start?url={開いていたURL}"＞起動</a>
-```
-
-* Device Connect Manager 停止
-
-```html
-<a href="gotapi://stop"＞起動</a>
-```
-
 ## Device Connect API
 各サービスの機能にアクセスするために定義したAPIです。
 
@@ -359,3 +307,71 @@ Device Connect Managerとプラグイン間の通信は、Androidの場合には
 </div>
 
 アプリケーションは、レスポンスで受け取ったURIに対してアクセスを行い、リソースデータを受信します。
+
+## 外部からの起動・停止
+Device Connect Managerは、URLスキームを使用して起動と停止を操作することができます。
+
+以下のURLスキームを呼び出すとDevice Connect Managerの起動・停止を行うことができます。
+
+### Android
+
+* Device Connect Manager 起動確認ダイアログを表示
+
+```html
+<a href=intent://start/activity#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">起動</a>
+```
+
+URLスキームを呼び出した時にManagerが起動している場合には、起動確認ダイアログは表示しません。
+
+* Device Connect Manager 停止確認ダイアログを表示
+
+```html
+<a href="intent://stop/activity#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">停止</a>
+```
+
+また、ユーザ確認なしでDevcie Connect Managerの起動・停止を行うこともできます。
+
+* Device Connect Manager 起動
+
+```html
+<a href=intent://start/server#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">起動</a>
+```
+
+* Device Connect Manager 停止
+
+```html
+<a href="intent://stop/server#Intent;scheme=gotapi;package=org.deviceconnect.android.manager;end">停止</a>
+```
+
+なお、本機能は、Device Connect Managerの設定画面で、有効・無効を設定することができます。<br>
+無効にされている場合には、勝手にDevice Connect Managerの起動・停止を行うことができずに、ユーザに対して確認を行う画面が表示されます。
+
+### iOS
+
+* Device Connect Manager 起動
+
+```html
+<a href="gotapi://start?url={開いていたURL}"＞起動</a>
+```
+
+* Device Connect Manager 停止
+
+```html
+<a href="gotapi://stop"＞起動</a>
+```
+
+## 静的HTTPサーバーのページを表示
+Android 版 Device Connect Manager は 静的HTTPサーバー も提供しますが、その ホスト名 (IP アドレスとポート番号の組み合わせ) はユーザーの設定によって変更されます。よって、基本的には、静的HTTPサーバーのホスト名は設定画面で確認しますが、ユーザーにとって若干の手間を要します。
+
+そのホスト名を自動的に解決し、既定のブラウザ上で静的HTTPサーバーのページを表示するためのURIスキームを `gotapi://shortcut` として定義します。
+
+```
+$ adb shell am start -n org.deviceconnect.android.manager/.DConnectHostResolver -d gotapi://shortcut/path/to/page
+```
+
+上記のようなインテントを Device Connect Manager に対して送信すると、下記のようにURLを変換した上で、ブラウザで表示させることができます。
+
+例: ホスト名が 192.168.x.x:8080 の場合<br>
+gotapi://shortcut/path/to/page<br>
+　↓<br>
+http://192.168.x.x:8080/path/to/page
